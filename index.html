@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather & Packing Planner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="title-icon">🌦️</span>
+                    Weather & Packing Planner
+                </h1>
+                <p class="app-subtitle">Plan your trip with confidence</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="cityInput" 
+                        class="search-input" 
+                        placeholder="Search for a city (e.g., London, Tokyo, New York)"
+                        aria-label="City search input"
+                    >
+                    <button id="searchBtn" class="search-btn" aria-label="Search for weather">
+                        <span class="btn-icon">🔍</span>
+                        <span class="btn-text">Search</span>
+                    </button>
+                </div>
+                <div class="search-options">
+                    <button id="geoBtn" class="geo-btn" title="Use your current location">
+                        📍 Use My Location
+                    </button>
+                    <div class="unit-toggle">
+                        <label for="unitToggle" class="unit-label">Temperature:</label>
+                        <button id="unitToggle" class="unit-btn active" data-unit="C">°C</button>
+                        <button id="unitToggleFah" class="unit-btn" data-unit="F">°F</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="loading-state" style="display: none;">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Weather Content (shown when data is loaded) -->
+            <div id="weatherContent" class="weather-content" style="display: none;">
+                <!-- Weather Dashboard -->
+                <div class="weather-dashboard">
+                    <!-- Current Weather Card -->
+                    <section class="current-weather-card">
+                        <div class="weather-header">
+                            <h2 id="cityName" class="city-name">—</h2>
+                            <p id="weatherDate" class="weather-date">—</p>
+                        </div>
+                        <div class="weather-main">
+                            <div class="weather-icon-large">
+                                <span id="weatherIcon">🌤️</span>
+                            </div>
+                            <div class="weather-details">
+                                <div class="temperature-display">
+                                    <span id="temperature" class="temp-value">—</span>
+                                    <span class="temp-unit" id="tempUnit">°C</span>
+                                </div>
+                                <p id="weatherCondition" class="weather-condition">—</p>
+                            </div>
+                        </div>
+                        <div class="weather-info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Feels Like</span>
+                                <span id="feelsLike" class="info-value">—</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Humidity</span>
+                                <span id="humidity" class="info-value">—</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Wind Speed</span>
+                                <span id="windSpeed" class="info-value">—</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Pressure</span>
+                                <span id="pressure" class="info-value">—</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Packing Recommendations Card -->
+                    <section class="packing-card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <span class="card-icon">🎒</span>
+                                Packing Checklist
+                            </h3>
+                            <p class="card-subtitle">Based on current weather</p>
+                        </div>
+                        <div id="packingList" class="packing-list">
+                            <p class="empty-state">No suggestions yet</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Forecast Section -->
+                <section class="forecast-section">
+                    <h3 class="forecast-title">3-Day Extended Forecast</h3>
+                    <div id="forecastCards" class="forecast-cards">
+                        <!-- Forecast cards will be inserted here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Empty State (shown on load) -->
+            <div id="emptyState" class="empty-state-container">
+                <div class="empty-state-content">
+                    <p class="empty-icon">🌍</p>
+                    <h2>Welcome to Weather Planner</h2>
+                    <p>Search for a city to get weather information and packing suggestions</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Data powered by OpenWeatherMap API</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
